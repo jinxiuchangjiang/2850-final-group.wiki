@@ -40,7 +40,7 @@ Use design software to initially design the style and visuals of the webpage.
 
  <img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_3.png" width="500"><img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_4.png" width="500"/>
 
-<img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_5.png" width="500"><img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_6.png" width="500"/>
+<img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_5.png" width="500"><img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_6.png" width="500/">
 
 ## Technical Planning
 
@@ -59,6 +59,13 @@ Use design software to initially design the style and visuals of the webpage.
 ### Real-time:
 * **Technology:** Spring WebSocket
 * **Reason:** Runs in the same process as the backend with no additional middleware; supports room-based broadcasting to meet the low-latency messaging requirements of multiplayer board games.
+
+## Database Diagram
+
+
+
+
+
 
 
 ## High-Level Architecture Overview
