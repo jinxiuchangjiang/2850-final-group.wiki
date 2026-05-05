@@ -35,3 +35,9 @@ In the initial design phase, we first established the basic functions of the web
 
 ## Website Visual Design
 Use design software to initially design the style and visuals of the webpage.
+
+ <img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_1.png" width="500"><img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_2.png" width="500"/>
+
+ <img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_3.png" width="500"><img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_4.png" width="500"/>
+
+<img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/UI_design_image/page_5.png" width="500"/>
