@@ -95,11 +95,43 @@
  | History | View personal match records (win / loss / draw) |
  | Admin Panel | Manage games, users, tags; view platform statistics |
 
+
 **Game Iframe (gomoku.html, future games…)**
 
+Each game runs as a self-contained HTML file loaded inside an <iframe>. The game has no knowledge of the platform internals. It communicates with the outside world through exactly two interfaces:
+* **postMessage** — one-way, platform → game only. Used at game start to push player information (UIDs, seat assignments) into the iframe.
+* **WebSocket** — the iframe connects directly to the backend relay endpoint. All in-game messages (moves, game state) travel through this channel without touching the platform page. When the game ends, the iframe sends OBG_GAME_OVER to the backend, which records the result and updates the room status.
 
-### 2.Backend Layer
+This design means any new game can be added by dropping a single HTML file into static/games/ — no platform code changes required.
 
+### 2. Security
+
+Every incoming HTTP request passes through JwtAuthFilter before reaching any controller.
+
+ | Component | Responsibility |
+ | -- | -- |
+ | JwtAuthFilter | Extracts and validates the Bearer token from each request header |
+ | JwtService | Generates tokens on login; validates signature and expiry | 
+ | OBGUserDetailsService | Loads user details from the database for Spring Security |
+
+WebSocket connections are also JWT-authenticated — the token is passed as a query parameter (?token=<JWT>) and verified inside GameRelayWebSocketHandler on connection.
+
+### 3. Controllers
+
+Controllers handle all REST API routing. Each controller is responsible for one domain:
+
+ | Category | Controller |
+ |-- | -- |
+ | Authentication | AuthController |
+ | User profile | UserController |
+ | Rooms | RoomController |
+ | Friends | FriendController |
+ | Games (public) | GameController, TagController |
+ | Admin | AdminGameController, AdminUserController, AdminStatsController |
+
+All responses follow a unified envelope: ApiResponse<T> { success, message, data }.
+
+### 4. Services
 
 
 
