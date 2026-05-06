@@ -80,6 +80,29 @@
 │   FRONTEND → SECURITY FILTER → CONTROLLERS → SERVICES → JPA → H2    │
 └─────────────────────────────────────────────────────────────────────┘
 ```
+## Layer Breakdown
+### 1. Frontend Layer
+**Main Platform (index.html)**
+* **Resources:** style.css, app.js, data.js
+* The platform is a single-page application served directly by Spring Boot. All navigation and view switching is handled client-side without a framework.
+
+ | Module | Responsibility |
+ |-- | -- |
+ | Auth | Registration, login, JWT storage |
+ | Lobby | Browse and search games, view game details |
+ | Room | Create / join rooms, ready-up, player list |
+ | Friends | Send / accept / reject friend requests, online status |
+ | History | View personal match records (win / loss / draw) |
+ | Admin Panel | Manage games, users, tags; view platform statistics |
+
+
+
+
+
+
+
+
+
 
 
 
