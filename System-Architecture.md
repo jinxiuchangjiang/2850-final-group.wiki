@@ -95,6 +95,12 @@
  | History | View personal match records (win / loss / draw) |
  | Admin Panel | Manage games, users, tags; view platform statistics |
 
+**Game Iframe (gomoku.html, future games…)**
+
+
+### 2.Backend Layer
+
+
 
 
 
