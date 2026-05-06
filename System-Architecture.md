@@ -122,20 +122,77 @@ Controllers handle all REST API routing. Each controller is responsible for one 
 
  | Category | Controller |
  |-- | -- |
- | Authentication | AuthController |
- | User profile | UserController |
- | Rooms | RoomController |
- | Friends | FriendController |
- | Games (public) | GameController, TagController |
- | Admin | AdminGameController, AdminUserController, AdminStatsController |
+ | Authentication | ```AuthController``` |
+ | User profile | ```UserController``` |
+ | Rooms | ```RoomController``` |
+ | Friends | ```FriendController``` |
+ | Games (public) | ```GameController, TagController``` |
+ | Admin | ```AdminGameController, AdminUserController, AdminStatsController``` |
 
-All responses follow a unified envelope: ApiResponse<T> { success, message, data }.
+All responses follow a unified envelope: ```ApiResponse<T> { success, message, data }.```
 
 ### 4. Services
+ | Service | Responsibility |
+ |-- | -- |
+ | ```GameRelayWebSocketHandler``` | Authenticates WebSocket connections; groups sessions by room; forwards messages between players with ```fromUid``` injected; broadcasts ```ROOM_READY``` when all seats are filled |
+ | ```GameSessionService``` | Runs in its own ```@Transactional``` context; persists ```PlayHistory``` records and updates room status when a game ends |
+ | ```OnlineTracker``` | In-memory presence tracker; maintains three states — ```OFFLINE, IDLE, IN_GAME```; entries expire after 90 seconds without a heartbeat |
+ | ```UploadService``` | Saves uploaded files (avatars, covers, game files) to the local filesystem; resolves filename conflicts automatically |
 
+### 5. WebSocket Relay
+**Endpoint:** ```ws://host/ws/relay?roomId=<id>&token=<JWT>```
 
+The relay is intentionally game-agnostic. It does not interpret game logic — it only routes messages between players in the same room.
 
+**Platform → Client (broadcast)**
 
+ | Type | Payload | Description |
+ | -- | -- | -- |
+ | ```PLAYER_JOINED``` | ```uid, fullName, username, players[]``` | A player connected to the room |
+ | ```PLAYER_LEFT``` | ```uid``` | A player disconnected |
+ | ```ROOM_READY``` | ```roomId, startTimeMs, players[]``` | All seats filled — game can start |
+ | ```PONG``` | ```ts``` | Heartbeat reply |
+ | ```ERROR``` | ```message``` | Connection rejected (full room, bad token) |
+
+**Client → Platform**
+
+ | Type | Payload | Description
+ | -- | -- | --
+ | ```PING``` | — | Heartbeat, not broadcast
+ | ```OBG_GAME_OVER``` | ```winner: uid \| null, startTimeMs``` | Triggers result persistence and is then broadcast to all players |
+ | (any other type) | any JSON | Forwarded to all room peers with ```fromUid``` injected |
+
+### 6. Repositories
+All data access uses Spring Data JPA interfaces. No raw SQL is written except for custom ```@Query``` annotations where needed (e.g. searching users by keyword, finding friendships between two users).
+
+```UserRepository · GameRepository · GameRoomRepository · RoomPlayerRepository · FriendshipRepository · LikedGameRepository · PlayHistoryRepository · TagRepository```
+
+### 7. Database
+The project uses **H2** (embedded) during development. Because Spring Data JPA abstracts all SQL, migrating to MySQL or PostgreSQL for production only requires changing the datasource configuration in ```application.yml``` — no code changes needed.
+
+**Tables**
+
+ | Table | Description |
+ |--|--|
+ | users | Registered accounts
+ | games | Game catalogue
+ | tags | Game tags |
+ | game_tags | Many-to-many join between games and tags |
+ | game_rooms | Multiplayer rooms |
+ | room_players | Players currently in a room |
+ | friendships | Friend relationships and pending requests |
+ | liked_games | Games liked by users 
+ | play_history | Match records (WIN / LOSS / DRAW / UNKNOWN) |
+
+### 8. Entities and DTOs
+
+* **Entities** (mapped to database tables via JPA)
+
+```User · Game · Tag · GameRoom · RoomPlayer · Friendship · LikedGame · PlayHistory```
+
+* **DTOs** (used for API request/response — never expose entities directly)
+
+```AuthResponse · UserDto · GameDto · RoomDto · RoomPlayerDto · FriendDto · FriendRequestDto · SentRequestDto```
 
 
 
