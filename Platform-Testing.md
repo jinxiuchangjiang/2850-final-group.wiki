@@ -444,7 +444,7 @@ There was no endpoint to retrieve outgoing pending requests, and the friends lis
 **Solution**
 Add `GET /api/friends/sent` that returns `SentRequestDto` for all `PENDING` friendships where the caller is the requester. Add a `SentRequestDto` data class. The friends page renders sent requests as a separate section below the friends list with a "Pending" badge.
 
-#### ***Q-026: No way to remove a friend
+#### ***Q-026: No way to remove a friend***
 
 **Problem**
 The friends list had no delete or remove option. Once added, a friendship could not be ended.
@@ -477,7 +477,7 @@ POST /api/rooms/${roomId}/join?inviteBypass=true
 
 ## Module 6: Build / Compilation
 ---
-#### ***Q-028: `OnlineTracker.ping()` and `OnlineTracker.disconnect()` are unresolved references
+#### ***Q-028: `OnlineTracker.ping()` and `OnlineTracker.disconnect()` are unresolved references***
 
 **Problem**
 `GameRelayWebSocketHandler.kt` called `onlineTracker.ping(uid)` and `onlineTracker.disconnect(uid)`, but the compiler reported these as unresolved references.
@@ -516,7 +516,7 @@ Wrap each auth screen's inputs and submit button in a `<form>` with `onsubmit`:
 This also resolves the screen reader issue where `aria-label` and `sr-only` labels were present but not being announced.
 
 
-#### ***BUG-030: `allow-script` sandbox attribute error in console***
+#### ***Q-030: `allow-script` sandbox attribute error in console***
 
 **Problem**
 Browser console shows: `Error while parsing the 'sandbox' attribute: 'allow-script' is an invalid sandbox flag`.
