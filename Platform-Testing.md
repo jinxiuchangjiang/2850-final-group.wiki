@@ -28,7 +28,8 @@ The game room function requires at least two players. During the test, the resea
 ## Test questions and resolution records
 ### Module 1: User Account
 
-#### ***Q-001: Unlike button returns network error***
+####***Q-001: Unlike button returns network error***
+
 **Problem**
 Clicking the "Unlike" button triggers a `network error` and the game is not removed from the liked list.
 
