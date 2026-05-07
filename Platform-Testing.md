@@ -549,7 +549,7 @@ Add a `<link>` tag in `index.html` pointing to an existing icon file, so the bro
 ```
 
 
-### ***Q-032: Chart.js blocked by tracking prevention***
+#### ***Q-032: Chart.js blocked by tracking prevention***
 
 **Problem**
 Admin dashboard charts do not render. Console shows: `Tracking Prevention blocked access to storage for cdn.jsdelivr.net`.
