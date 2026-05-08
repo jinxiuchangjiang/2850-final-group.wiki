@@ -570,5 +570,19 @@ Download `chart.umd.min.js` from `cdn.jsdelivr.net` and serve it as a local stat
 ```
 
 
+## WACG
+
+| Check | Criterion | Level | Pass/Fail | Notes |
+|---|---:|---:|---|---|
+| K1 | 2.1.1 All actions keyboard accessible | A | Pass | Tested Tab/Enter on all buttons”|
+| K2 | 2.4.7 Focus visible | AA | Pass | Visible focus ring on all interactive elements. |
+| K3 | No keyboard traps | A | Pass | Can tab out after entering the window.|
+| K4 | Logical tab order | A | Pass | Logical tab flow from header → content → footer.|
+| K5 | Skip links present | AA | Pass | There is a link "task" that allows people to jump to the record list. |
+| F2 | 3.3.1 Errors identified | A | Pass | Error messages shown when required fields empty.|
+| F3 | 4.1.2 Name, role, value | A | Pass | Read out "Button/Current Status".|
+| D1 | 4.1.3 Status messages | AA | Pass | Screen readers can read it out. |
+| D2 | Live regions work | AA | Pass | Dynamic changing content can be read out |
+| D3 | Focus management | A | Fail | The focus automatically enters the first operable element of the window. |
 
 
