@@ -1,3 +1,6 @@
+## Personas
+
+## Job Stories
 _**Casual Player**_
 
 When I open the website for the first time I want to join a game using a simple code so that I can start playing straight away without needing to sign up.
