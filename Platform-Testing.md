@@ -28,7 +28,7 @@ The game room function requires at least two players. During the test, the resea
 ## Test questions and resolution records
 ### Module 1: User Account
 
-####***Q-001: Unlike button returns network error***
+***Q-001: Unlike button returns network error***
 
 **Problem**
 Clicking the "Unlike" button triggers a `network error` and the game is not removed from the liked list.
@@ -44,7 +44,7 @@ Add `@Transactional` to the `unlike()` method in `LikedGameController`:
 fun unlike(@PathVariable gameId: Long, p: Principal): ResponseEntity<ApiResponse<Unit>>
 ```
 
-#### ***Q-002: Delete account returns network error***
+***Q-002: Delete account returns network error***
 
 **Problem**
 Clicking "Delete Account" returns a `network error` and the account is not deleted.
@@ -63,7 +63,7 @@ Delete all referencing rows in the correct order before deleting the user row. A
 
 Mark `deleteMe()` and `purgeUserData()` with `@Transactional`.
 
-#### ***Q-003: Sidebar display name does not update after editing full name***
+***Q-003: Sidebar display name does not update after editing full name***
 
 **Problem**
 After a player changes their Full Name in the profile editor, the name shown under the avatar in the left sidebar does not update until the page is refreshed.
@@ -81,7 +81,7 @@ document.getElementById('sb-uname').textContent = u.fullName || u.username;
 ```
 Also update `startApp()` to apply the same logic on initial load.
 
-#### ***Q-004: Friends list displays username instead of full name***
+***Q-004: Friends list displays username instead of full name***
 
 **Problem**
 The friends list shows each friend's `username` as the primary label instead of their `fullName`, which is the display name visible to other players across the platform.
@@ -104,7 +104,7 @@ Swap the two fields:
 
 ### Module 2: Admin
 
-#### ***Q-005: Admin cannot delete user accounts***
+***Q-005: Admin cannot delete user accounts***
 
 **Problem**
 Clicking the Delete button on a user in the admin panel has no effect; the user row is not removed.
@@ -127,7 +127,7 @@ fun delete(@PathVariable id: Long): ResponseEntity<ApiResponse<Unit>> {
 
 > **Note:** Per later requirements, the admin delete endpoint was intentionally removed. Admins can only ban/unban users. This fix documents the original technical problem.
 
-#### ***Q-006: Replacing a PDF rules file does not delete the old file from disk***
+***Q-006: Replacing a PDF rules file does not delete the old file from disk***
 
 **Problem**
 When an admin uploads a new rules PDF for a game, the old file remains on disk indefinitely. Over time this wastes storage.
@@ -144,7 +144,7 @@ val url = uploadService.saveFile(f, "rules")
 
 > **Note:** The PDF feature was subsequently removed entirely from the platform per requirements. This fix was applied to the cover image and game file upload endpoints which remain active.
 
-#### ***Q-007: Online status not shown in admin user table***
+***Q-007: Online status not shown in admin user table***
 
 **Problem**
 The admin Users page had no way to see which users are currently online.
@@ -155,12 +155,11 @@ The admin Users page had no way to see which users are currently online.
 **Solution**
 Inject `OnlineTracker` into `AdminUserController` and call `onlineTracker.isOnline(uid)` when building each `UserDto`. Add an Online column to the admin users table in `index.html`.
 
-
+---
 ### Module 3: Room System
 
----
 
-#### ***Q-008: User can create multiple rooms for the same game***
+***Q-008: User can create multiple rooms for the same game***
 
 **Problem**
 A player can create a room, navigate to the game list and back, and create another room for the same game. This leaves orphaned rooms.
@@ -176,7 +175,7 @@ fun findActiveRoomByUserAndGame(...): List<GameRoom>
 ```
 If the result is non-empty, return HTTP 400: `"You already have an open room for this game"`.
 
-#### ***BUG-009: Room not closed when host leaves***
+***BUG-009: Room not closed when host leaves***
 
 **Problem**
 When the host leaves a room and no players remain, the room continues to appear in the room list.
@@ -190,7 +189,7 @@ After deleting the `RoomPlayer` row, count remaining players:
 - If count > 0 and leaver was host: transfer host to `remaining.first().user`, set status back to `WAITING`
 
 
-#### ***Q-010: Player in a full/playing room cannot rejoin after navigating away***
+***Q-010: Player in a full/playing room cannot rejoin after navigating away***
 
 **Problem**
 If a player accidentally navigates away while a game is in progress, the room shows "Full" and they cannot return to the game. The room card shows no rejoin option.
@@ -209,7 +208,7 @@ if (!alreadyIn) {
 ```
 The backend also returns `isMember: true` in `RoomDto` for rooms the caller is in. The frontend shows **Return to Game** / **Return to Lobby** buttons for those rooms.
 
-#### ***Q-011: Other player cannot see when a player joins or leaves the lobby***
+***Q-011: Other player cannot see when a player joins or leaves the lobby***
 
 **Problem**
 When Player B joins a room that Player A created, Player A's lobby screen does not update to show Player B. Player counts and player lists are stale until manual page refresh.
@@ -222,7 +221,7 @@ There was no real-time sync mechanism for lobby state. The frontend had no polli
 - In `app.js`, `startLobbyPoll()` calls this endpoint every 2 seconds while the lobby screen is active.
 - `stopLobbyPoll()` is called when navigating away or entering the game.
 
-#### ***Q-012: Private room password check not enforced***
+***Q-012: Private room password check not enforced***
 
 **Problem**
 After creating a private room with a password, other players could join without entering the password.
@@ -235,7 +234,7 @@ Two-layer enforcement:
 1. Backend `create()`: return 400 if `privacy == "PRIVATE"` and `password` is blank.
 2. Backend `join()`: for new members joining a PRIVATE room, return 403 if password is missing or incorrect — regardless of whether `passwordHash` is null.
 
-#### ***Q-013: "Room is not in waiting state" error after returning to lobby***
+***Q-013: "Room is not in waiting state" error after returning to lobby***
 
 **Problem**
 After a game ends and a player clicks "Return to Lobby", the room shows an error state and the player cannot start a new round.
@@ -251,11 +250,12 @@ Add a dedicated `POST /api/rooms/{id}/reset` endpoint that:
 
 `goReturnLobby()` in `app.js` calls this endpoint before re-entering the lobby, so all players start with a clean not-ready state.
 
-## Module 4: Gameplay
 
 ---
+## Module 4: Gameplay
 
-#### ***Q-014: Uploaded game files cannot be played***
+
+***Q-014: Uploaded game files cannot be played***
 
 **Problem**
 After an admin uploads a `.html` game file, players are unable to start the game. The game iframe loads a blank page.
@@ -269,7 +269,7 @@ Copy `gomoku.html` into `src/main/resources/static/games/` so Spring Boot serves
 const gameUrl = g.gameFileUrl || '/games/gomoku.html';
 ```
 
-#### ***Q-015: Play history is not recorded after a game***
+***Q-015: Play history is not recorded after a game***
 
 **Problem**
 After finishing a game, the Play History tab shows no entries.
@@ -280,7 +280,7 @@ Directly linked to BUG-014. Because the game iframe never loaded, `OBG_INIT` was
 **Solution**
 Fixed by resolving BUG-014 (game file now loads correctly). `gomoku.html` calls `notifyGameOver(winnerUid)` at game end, which sends `OBG_GAME_OVER` via WebSocket to the relay. The relay handler calls `sessionService.recordGameEnd()`, which writes a `PlayHistory` row with the result.
 
-#### ***Q-016: Play history does not show win/loss/draw result***
+***Q-016: Play history does not show win/loss/draw result***
 
 **Problem**
 The Play History table displayed only game title, date, and duration. There was no column showing whether the player won or lost.
@@ -299,7 +299,7 @@ val result = when {
 ```
 Add a Result column to the history table rendered with colour-coded badges (green WIN, red LOSS, yellow DRAW).
 
-#### ***Q-017: No resign/surrender button during gameplay***
+***Q-017: No resign/surrender button during gameplay***
 
 **Problem**
 Players had no way to concede a game gracefully. The only option was to close the browser or navigate away, which caused abnormal room state.
@@ -314,7 +314,7 @@ Resign functionality was not implemented in `gomoku.html`.
 - On receiving `RESIGN`, each client determines the winner (`fromUid` is the resigner, the other player wins) and shows the appropriate overlay.
 - Only the winner calls `notifyGameOver()` to avoid duplicate history records.
 
-#### ***Q-018: After resigning, the losing player sees no "Return to Lobby" button***
+***Q-018: After resigning, the losing player sees no "Return to Lobby" button***
 
 **Problem**
 When a player resigns, they see a "You Lost" overlay but no button to return to the lobby. The player is stuck.
@@ -333,7 +333,7 @@ if (iWon) {
 }
 ```
 
-#### ***Q-019: When one player disconnects, results shown are inconsistent***
+***Q-019: When one player disconnects, results shown are inconsistent***
 
 **Problem**
 When Player A disconnects mid-game, Player A sees "Disconnected" in the game UI while Player B sees a Win overlay. No clear disconnect message is shown.
@@ -353,7 +353,7 @@ ws.onclose = () => {
 ```
 The `PLAYER_LEFT` message in `handleMsg()` shows "You Win! Opponent disconnected." to the remaining player and calls `notifyGameOver(myUid)`.
 
-#### ***Q-020: Gomoku stones drift left after placement***
+***Q-020: Gomoku stones drift left after placement***
 
 **Problem**
 After placing a stone on the board, the stone visually shifts to the left instead of remaining centered on the grid intersection.
@@ -374,7 +374,7 @@ Change stones to `position: absolute` with a centring transform, so they overlay
 ```
 Also hide `.star-dot` when a stone is placed on that cell, and restore it when the stone is removed.
 
-#### ***Q-021: Board does not reset between game rounds***
+***Q-021: Board does not reset between game rounds***
 
 **Problem**
 After a game ends and players return to the lobby for a rematch, the previous game's stones remain visible on the board when a new game starts.
@@ -385,7 +385,7 @@ After a game ends and players return to the lobby for a rematch, the previous ga
 **Solution**
 Add a `resetBoard()` function in `gomoku.html` that clears the `board` array, rebuilds the DOM via `buildBoard()`, and resets all game state variables. Call `resetBoard()` at the start of the `ROOM_READY` handler so the board is always clean when a new round begins.
 
-#### ***Q-022: Players can enter game without clicking Ready***
+***Q-022: Players can enter game without clicking Ready***
 
 **Problem**
 The game started (iframe loaded) even when players had not clicked the Ready button. This allowed idle players to be pulled into games without any input.
@@ -401,11 +401,11 @@ if (allReady) { stopLobbyPoll(); enterGame(); }
 ```
 Remove the host "Start Game" button entirely. The game starts automatically the moment all players mark themselves as ready.
 
+---
 ## Module 5: Friends System
 
----
 
-#### ***Q-023: Friend online status always shows "Offline"***
+***Q-023: Friend online status always shows "Offline"***
 
 **Problem**
 All friends appeared as offline even when they were actively using the platform.
@@ -420,7 +420,7 @@ Switch `OnlineTracker` to a time-based heartbeat approach:
 - A user is online if their last heartbeat was within 90 seconds.
 - The heartbeat body carries `{ "status": "IDLE" }` or `{ "status": "IN_GAME" }` based on which screen is active, enabling three-state presence.
 
-#### ***Q-024: Friend status has insufficient granularity for invite logic***
+***Q-024: Friend status has insufficient granularity for invite logic***
 
 **Problem**
 The friend list showed only Online/Offline. There was no way to distinguish friends who were idle (invitable) from friends who were already in a game (not invitable).
@@ -434,7 +434,7 @@ Add a `Status` enum to `OnlineTracker` (`OFFLINE`, `IDLE`, `IN_GAME`). Add `stat
 - `IN_GAME` → orange dot, "In Game", disabled "In Game" button
 - `OFFLINE` → grey dot, "Offline", disabled "Offline" button
 
-#### ***Q-025: Sent friend requests have no visible pending state***
+***Q-025: Sent friend requests have no visible pending state***
 
 **Problem**
 After sending a friend request, the sender had no way to know the request had been delivered. The sent request was invisible on their side.
@@ -445,7 +445,7 @@ There was no endpoint to retrieve outgoing pending requests, and the friends lis
 **Solution**
 Add `GET /api/friends/sent` that returns `SentRequestDto` for all `PENDING` friendships where the caller is the requester. Add a `SentRequestDto` data class. The friends page renders sent requests as a separate section below the friends list with a "Pending" badge.
 
-#### ***Q-026: No way to remove a friend***
+***Q-026: No way to remove a friend***
 
 **Problem**
 The friends list had no delete or remove option. Once added, a friendship could not be ended.
@@ -462,7 +462,7 @@ fun deleteBetween(@Param("a") a: Long, @Param("b") b: Long)
 ```
 Add a "Remove" button to each friend card in the frontend.
 
-#### ***BUG-027: Friend invite button requires password for private rooms***
+***BUG-027: Friend invite button requires password for private rooms***
 
 **Problem**
 When inviting a friend to join a private room, the friend was asked to enter the room password in the join modal. This broke the invite flow — the whole point of an invite is to bypass the password.
@@ -476,9 +476,10 @@ Add an `inviteBypass: Boolean` query parameter to `POST /api/rooms/{id}/join`. W
 POST /api/rooms/${roomId}/join?inviteBypass=true
 ```
 
-## Module 6: Build / Compilation
 ---
-#### ***Q-028: `OnlineTracker.ping()` and `OnlineTracker.disconnect()` are unresolved references***
+## Module 6: Build / Compilation
+
+***Q-028: `OnlineTracker.ping()` and `OnlineTracker.disconnect()` are unresolved references***
 
 **Problem**
 `GameRelayWebSocketHandler.kt` called `onlineTracker.ping(uid)` and `onlineTracker.disconnect(uid)`, but the compiler reported these as unresolved references.
@@ -498,7 +499,7 @@ fun disconnect(uid: String) { }  // intentional no-op; timeout handles expiry
 ```
 
 
-#### ***Q-029: `password` field in forms is not inside a `<form>` element***
+***Q-029: `password` field in forms is not inside a `<form>` element***
 
 **Problem**
 Browser console warns: `[DOM] Password field is not contained in a form`. Screen readers could not detect the login form fields.
@@ -517,7 +518,7 @@ Wrap each auth screen's inputs and submit button in a `<form>` with `onsubmit`:
 This also resolves the screen reader issue where `aria-label` and `sr-only` labels were present but not being announced.
 
 
-#### ***Q-030: `allow-script` sandbox attribute error in console***
+***Q-030: `allow-script` sandbox attribute error in console***
 
 **Problem**
 Browser console shows: `Error while parsing the 'sandbox' attribute: 'allow-script' is an invalid sandbox flag`.
@@ -534,7 +535,7 @@ sandbox="allow-script allow-same-origin ..."
 sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"
 ```
 
-#### ***Q-031: `favicon.ico` returns 403 Forbidden***
+***Q-031: `favicon.ico` returns 403 Forbidden***
 
 **Problem**
 Browser console logs `GET http://localhost:8090/favicon.ico 403 (Forbidden)` on every page load.
@@ -549,7 +550,7 @@ Add a `<link>` tag in `index.html` pointing to an existing icon file, so the bro
 ```
 
 
-#### ***Q-032: Chart.js blocked by tracking prevention***
+***Q-032: Chart.js blocked by tracking prevention***
 
 **Problem**
 Admin dashboard charts do not render. Console shows: `Tracking Prevention blocked access to storage for cdn.jsdelivr.net`.
