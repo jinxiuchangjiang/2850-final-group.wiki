@@ -252,7 +252,7 @@ Add a dedicated `POST /api/rooms/{id}/reset` endpoint that:
 
 
 ---
-## Module 4: Gameplay
+### Module 4: Gameplay
 
 
 ***Q-014: Uploaded game files cannot be played***
@@ -402,7 +402,7 @@ if (allReady) { stopLobbyPoll(); enterGame(); }
 Remove the host "Start Game" button entirely. The game starts automatically the moment all players mark themselves as ready.
 
 ---
-## Module 5: Friends System
+### Module 5: Friends System
 
 
 ***Q-023: Friend online status always shows "Offline"***
@@ -477,7 +477,7 @@ POST /api/rooms/${roomId}/join?inviteBypass=true
 ```
 
 ---
-## Module 6: Build / Compilation
+### Module 6: Build / Compilation
 
 ***Q-028: `OnlineTracker.ping()` and `OnlineTracker.disconnect()` are unresolved references***
 
