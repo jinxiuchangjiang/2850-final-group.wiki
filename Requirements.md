@@ -1,7 +1,10 @@
 ## Personas
-### Players:
+**Players:**
+
 <img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/persona_image/user1.png" width="500"><img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/persona_image/user2.png" width="500/">
-### Administrators：
+
+**Administrators:**
+
 <img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/persona_image/admin1.png" width="500"><img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/persona_image/admin2.png" width="500/">
 
 
