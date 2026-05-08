@@ -1,164 +1,143 @@
-_**Meeting 1**_
+Meeting 1
 
-Date  
-12 March 2026
+Date: 20/02/2026
 
-Attendees  
-- Haoyan Xing  
-- Yifan Ba  
-- Jincheng Zhou  
-- Fariya Achhab  
+Time: 14:00–14:50
 
-Main Discussion Points  
-- Went through the project brief together  
-- Agreed on creating a multiplayer game platform  
-- Discussed possible technologies and overall structure  
-- Split up some of the initial tasks between the group  
+Location: Teams / Online
 
-Progress Updates  
-- Repository was created  
-- Initial setup for the project was completed  
-- Started discussing ideas for the UI and layout  
+Agenda: Initial Planning and Project Setup
 
-Issues Raised  
-- Some confusion around the exact project requirements  
-- Needed clarification on some documentation expectations  
+Discussion Summary
 
-Actions Agreed  
-- Research similar multiplayer game platforms  
-- Start working on personas and job stories  
-- Begin setting up frontend and backend structure  
+This meeting was mainly focused on understanding the Game Night project brief and discussing ideas for the platform. The group talked about different multiplayer game concepts before deciding to keep the project simple and centred around live online gameplay. We also discussed how work would be divided and how the repository and documentation would be organised throughout the project.
+
+Decisions Made
+
+- Use GitHub as the main collaboration platform  
+- Begin creating Personas, Job Stories and User Stories  
+- Focus on a simple multiplayer experience first  
+- Organise weekly progress updates through online meetings and messages  
+
+Next Steps
+
+- Set up the repository structure  
+- Research similar multiplayer game systems  
+- Start planning the UI and overall game flow  
+- Begin frontend and backend setup  
 
 
+Meeting 2
 
-_**Meeting 2**_
+Date: 06/03/2026
 
-Date  
-19 March 2026
+Time: 15:10–16:00
 
-Attendees  
-- Haoyan Xing  
-- Yifan Ba  
-- Jincheng Zhou  
-- Fariya Achhab  
+Location: Teams / Online
 
-Main Discussion Points  
-- Reviewed early frontend progress  
-- Discussed how players would create and join games  
-- Looked through personas and user requirements  
-- Talked about multiplayer functionality and game flow  
+Agenda: User Requirements and Gameplay Planning
 
-Progress Updates  
-- Homepage design was started  
-- Initial game board layout was created  
-- Personas and job stories were drafted  
+Discussion Summary
 
-Issues Raised  
-- Some Git merge conflicts  
-- Delays in communication between members at times  
+The team reviewed early progress on the interface and discussed how players would interact with the platform. We talked about the process of creating games, joining sessions and how multiplayer gameplay would work. Initial documentation work such as personas and user stories was also reviewed and adjusted where needed.
 
-Actions Agreed  
-- Continue backend implementation  
-- Improve the game board UI  
-- Start implementing validation and game logic  
+Decisions Made
+
+- Keep the interface simple and easy to navigate  
+- Add a game code system for joining sessions  
+- Prioritise core gameplay before extra features  
+- Continue improving documentation alongside development  
+
+Next Steps
+
+- Continue implementing backend functionality  
+- Improve the game board design  
+- Begin adding validation and turn handling  
+- Work on syncing gameplay between players  
 
 
+Meeting 3
 
-_**Meeting 3**_
+Date: 20/03/2026
 
-Date  
-2 April 2026
+Time: 13:30–14:20
 
-Attendees  
-- Haoyan Xing  
-- Yifan Ba  
-- Jincheng Zhou  
-- Fariya Achhab  
+Location: Teams / Online
 
-Main Discussion Points  
-- Discussed progress on the game logic  
-- Reviewed turn handling and live board updates  
-- Talked about leaderboard functionality and saving results  
-- Checked progress on the wiki documentation  
+Agenda: Gameplay Logic and Testing
 
-Progress Updates  
-- Multiplayer functionality was mostly working  
-- Turn validation had been added  
-- Win and draw detection was implemented  
+Discussion Summary
 
-Issues Raised  
-- Synchronisation bugs appeared during testing  
-- Some issues occurred when joining games  
+This meeting focused on reviewing the current state of the gameplay system. Multiplayer functionality was mostly working, but some syncing issues appeared during testing. The group also discussed how results and leaderboard data should be stored and displayed. Progress on the GitHub wiki and project documentation was checked as well.
 
-Actions Agreed  
-- Fix multiplayer syncing issues  
-- Improve error handling and validation  
-- Continue testing across multiple browser windows  
+Decisions Made
+
+- Improve handling of invalid moves and game errors  
+- Continue testing multiplayer synchronisation  
+- Keep leaderboard functionality straightforward for the MVP  
+- Focus on stability before polishing smaller features  
+
+Next Steps
+
+- Fix remaining multiplayer bugs  
+- Continue testing in different browser sessions  
+- Finish leaderboard and result pages  
+- Update documentation pages with recent progress  
 
 
+Meeting 4
 
-_**Meeting 4**_
+Date: 10/04/2026
 
-Date  
-16 April 2026
+Time: 16:00–16:50
 
-Attendees  
-- Haoyan Xing  
-- Yifan Ba  
-- Jincheng Zhou  
-- Fariya Achhab  
+Location: Teams / Online
 
-Main Discussion Points  
-- Reviewed overall testing progress  
-- Discussed accessibility and usability improvements  
-- Looked over remaining documentation requirements  
-- Talked about final UI improvements  
+Agenda: Final Features and Documentation Review
 
-Progress Updates  
-- Results page was added  
-- Leaderboard functionality was implemented  
-- Testing strategy was written  
-- Most wiki pages were completed  
+Discussion Summary
 
-Issues Raised  
-- Minor UI inconsistencies  
-- Some unfinished validation checks  
+The team reviewed remaining tasks and checked overall progress towards submission. We discussed accessibility improvements, testing progress and unfinished documentation. Small UI issues were identified and the group agreed to focus on improving usability and consistency before final submission.
 
-Actions Agreed  
-- Finish remaining testing  
-- Fix outstanding bugs  
-- Complete documentation and meeting records  
+Decisions Made
+
+- Complete remaining testing documentation  
+- Improve layout consistency across pages  
+- Finish all required wiki pages  
+- Prioritise bug fixing over adding unnecessary new features  
+
+Next Steps
+
+- Carry out final testing  
+- Finish documentation and meeting records  
+- Fix remaining UI and validation issues  
+- Prepare the platform for the final demo  
 
 
+Meeting 5
 
-_**Meeting 5**_
+Date: 23/04/2026
 
-Date  
-28 April 2026
+Time: 15:00–16:00
 
-Attendees  
-- Haoyan Xing  
-- Yifan Ba  
-- Jincheng Zhou  
-- Fariya Achhab  
+Location: Teams / Online
 
-Main Discussion Points  
-- Went through a full demo of the platform  
-- Reviewed all completed functionality  
-- Discussed final fixes before submission  
-- Checked the completeness of the documentation and wiki  
+Agenda: Final Demo and Submission Preparation
 
-Progress Updates  
-- Full gameplay flow worked successfully  
-- Multiplayer functionality was stable  
-- Documentation was mostly completed  
-- Final testing had been carried out  
+Discussion Summary
 
-Issues Raised  
-- A few minor UI bugs were noticed during the demo  
-- Some formatting inconsistencies in the documentation  
+The group carried out a full demo of the platform and reviewed all completed functionality together. Multiplayer gameplay, turn validation, result tracking and leaderboard functionality were tested during the meeting. Final improvements were discussed before submission and the documentation was checked to make sure all required sections had been completed.
 
-Actions Agreed  
-- Fix the remaining UI issues  
-- Double check all wiki pages  
-- Push final updates before submission  
+Decisions Made
+
+- Focus the final version on reliability and usability  
+- Fix small UI and formatting issues before submission  
+- Double check all documentation and wiki pages  
+- Ensure all final commits are pushed before the deadline  
+
+Next Steps
+
+- Apply final bug fixes  
+- Review documentation formatting one final time  
+- Push final repository updates  
+- Prepare for the in-person presentation and demo  
