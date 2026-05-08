@@ -1,7 +1,9 @@
 
 ## Database Diagram
- <img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/diagram_image/database_diagram.png" width="600">
+ <img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/diagram_image/database_diagram.png" width="700">
 
+## Class Diagram
+ <img src="https://github.com/jinxiuchangjiang/2850-final-group/blob/main/diagram_image/class_diagram_1.png" width="700">
 
 ## High-Level Architecture Overview
 * The platform adopts a host + iframe sandbox architecture, keeping game logic fully decoupled from the platform. The Spring Boot backend relays moves between players in real time via WebSocket, with JWT securing all API endpoints. The layered structure makes it straightforward to add new game types without modifying the platform.
