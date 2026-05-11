@@ -23,10 +23,10 @@ This project is a software engineering assignment for the COMP2850 group at the 
 
 ## AI contributions recorded by tools
 
-### Tool：Claude Code
+**Tool：Claude Code**
 **User:** Haoyan Xing
 
-**Contributions 1:** Front-end code generation for the entire site + color iteration modification
+#### Contributions 1: Front-end code generation for the entire site + color iteration modification
 
 - **Affected Files**:
   - `static/css/styles.css` (approximately 511 lines)
@@ -47,6 +47,22 @@ This project is a software engineering assignment for the COMP2850 group at the 
   - Check each page's new colors in Edge, using DevTools to verify contrast (text ≥ 4.5:1)
   - Confirm no console errors and that all interactions (theme switching, mobile menu, search modal box) functions are normal
 
-**Contributions 2:**
+#### Contributions 2: Wiki system architecture detailed analysis
+- **Affected Files**: High-Level Architecture Overview part
+- **What the AI did**: Analyzed codebase, generated architecture description and module breakdown
+- **Manual Verification**:
+  - Cross-checked each module name and dependency against actual project structure
+  - Verified that described layers (Routes → Service → Repository) match real call chains
 
+#### Contribution 3: Write code comments
+- **Affected Files**: 
+  - `static/css/styles.css`
+  - `static/js/app.js`
+  - `static/index.html`
+  - `static/games/gomoku.html`
+  - `main/kotlin/com.obg/...`
+
+- **What the AI did**: Added comments explaining parameters and function behavior
+- **Manual Verification**:
+  - Read comment line to confirm parameter types and descriptions match actual implementation
 
