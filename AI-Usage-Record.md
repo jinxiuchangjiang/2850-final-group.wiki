@@ -48,7 +48,7 @@ This project is a software engineering assignment for the COMP2850 group at the 
   - Confirm no console errors and that all interactions (theme switching, mobile menu, search modal box) functions are normal
 
 #### Contributions 2: Wiki system architecture detailed analysis
-- **Affected Files**: High-Level Architecture Overview part
+- **Affected Files**: High-Level Architecture Overview, Layer Breakdown
 - **What the AI did**: Analyzed codebase, generated architecture description and module breakdown
 - **Manual Verification**:
   - Cross-checked each module name and dependency against actual project structure
